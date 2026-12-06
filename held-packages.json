@@ -30,20 +30,6 @@
     "reason": "aws-lc-sys fails with AWS_LC_SYS_USE_SYSTEM=1; nix-packages pins NixOS/nixpkgs#577918 at a commit without aws-lc (the PR head has it).",
     "link": "https://github.com/NixOS/nixpkgs/pull/577918"
   },
-  "buzz-cli": {
-    "from": "current",
-    "override": "overrides/buzz-cli.nix",
-    "since": "2026-11-11",
-    "reason": "aws-lc-sys fails with AWS_LC_SYS_USE_SYSTEM=1 and no system aws-lc; nixos-nvme could not apply because buzz-cli (and with it buzz-app and the system) failed to build.",
-    "link": "https://github.com/NixOS/nixpkgs/pull/585760"
-  },
-  "mesh-llm": {
-    "from": "current",
-    "override": "overrides/rust-system-libs.nix",
-    "since": "2026-11-11",
-    "reason": "aws-lc-sys fails with AWS_LC_SYS_USE_SYSTEM=1; nix-packages pins NixOS/nixpkgs#571722 at a commit without aws-lc (the PR head has it).",
-    "link": "https://github.com/NixOS/nixpkgs/pull/571722"
-  },
   "oterm": {
     "from": {
       "rev": "02c087f3fe673c9e317f206a627cb6b910336dbe",
