@@ -32,7 +32,7 @@ jobs:
           attic-token: ${{ secrets.ATTIC_PULL_TOKEN }}
           netbird-setup-key: ${{ secrets.NETBIRD_SETUP_KEY_EPHEMERAL }}
 
-      - uses: kleinbem-dev/nix-detour/hold-release@92d9d15cdc8945903b261e69e2072acacc2108bd # v0.5.0
+      - uses: kleinbem-dev/nix-detour/hold-release@47cd7bb18db5cd9c3c250f1bb583571d71b155ca # v0.6.0
         id: check
         with:
           open-prs: "false"
@@ -47,10 +47,9 @@ jobs:
         with:
           client-id: ${{ secrets.APP_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
-          # hold-release opens its PRs on this repo through the API.
+          # Only for the checkout and Nix's fetches; the PRs get their own below.
           repositories: ${{ github.event.repository.name }}
-          permission-contents: write
-          permission-pull-requests: write
+          permission-contents: read
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -66,16 +65,37 @@ jobs:
           attic-token: ${{ secrets.ATTIC_PULL_TOKEN }}
           netbird-setup-key: ${{ secrets.NETBIRD_SETUP_KEY_EPHEMERAL }}
 
-      - uses: kleinbem-dev/nix-detour/hold-release@92d9d15cdc8945903b261e69e2072acacc2108bd # v0.5.0
-        id: release
+      # Check only: the builds can run past the hour an App token lasts
+      # (108 and 70 minutes on 2026-12-07 and 12-14, and the PRs got a 401).
+      - uses: kleinbem-dev/nix-detour/hold-release@47cd7bb18db5cd9c3c250f1bb583571d71b155ca # v0.6.0
+        id: check
         with:
-          token: ${{ steps.app-token.outputs.token }}
+          open-prs: "false"
           keep: ${{ needs.check-aarch64.outputs.held }}
+
+      - name: Mint a token for the release PRs
+        id: pr-token
+        if: steps.check.outputs.release != ''
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          repositories: ${{ github.event.repository.name }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      # Opens the PRs for what the check found, without building again.
+      - uses: kleinbem-dev/nix-detour/hold-release@47cd7bb18db5cd9c3c250f1bb583571d71b155ca # v0.6.0
+        if: steps.check.outputs.release != ''
+        with:
+          token: ${{ steps.pr-token.outputs.token }}
+          check: "false"
+          release: ${{ steps.check.outputs.release }}
 
       - name: Alert for holds older than 14 days
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_ALERT_TOPIC }}
-          stale_x86: ${{ steps.release.outputs.stale }}
+          stale_x86: ${{ steps.check.outputs.stale }}
           stale_arm: ${{ needs.check-aarch64.outputs.stale }}
         run: |
           set -euo pipefail
