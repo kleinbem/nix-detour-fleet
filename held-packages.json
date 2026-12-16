@@ -16,13 +16,6 @@
       }
     }
   },
-  "berd": {
-    "from": "current",
-    "override": "overrides/rust-system-libs.nix",
-    "since": "2026-11-11",
-    "reason": "aws-lc-sys fails with AWS_LC_SYS_USE_SYSTEM=1; nix-packages pins NixOS/nixpkgs#580616 at a commit without aws-lc (the PR head has it).",
-    "link": "https://github.com/NixOS/nixpkgs/pull/580616"
-  },
   "buzz-app": {
     "from": "current",
     "override": "overrides/rust-system-libs.nix",
