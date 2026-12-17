@@ -23,6 +23,23 @@
       }
     }
   },
+  "metadata-cleaner": {
+    "from": {
+      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io="
+    },
+    "since": "2026-12-17",
+    "releaseWhen": "python3Packages.mat2",
+    "reason": "python3Packages.mat2 0.15.0 fails test_lightweight_cleaning in nixos-unstable (an Orientation tag is left after cleaning); mac-mini's desktop (metadata-cleaner) failed the full lock update's build.",
+    "link": "https://github.com/NixOS/nixpkgs/pull/603855",
+    "worked": {
+      "version": "4.0.1",
+      "outPaths": {
+        "aarch64-linux": "/nix/store/fabdj052xy5c5g764rh1wyjkgchczfqv-metadata-cleaner-4.0.1",
+        "x86_64-linux": "/nix/store/2va3q9vr6aszba11nlqdlwcg69id2plm-metadata-cleaner-4.0.1"
+      }
+    }
+  },
   "oterm": {
     "from": {
       "rev": "02c087f3fe673c9e317f206a627cb6b910336dbe",
