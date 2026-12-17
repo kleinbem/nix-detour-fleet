@@ -1,4 +1,11 @@
 {
+  "age-plugin-tpm": {
+    "from": "current",
+    "since": "2026-12-17",
+    "reason": "nixpkgs marks 1.0.1 broken with age 1.4: it can't decrypt age 1.4's p256tagv2 stanzas, so nixos-nvme's sops TPM identity fails and the fleet's daily lock update stops at evaluation. Runs with the open upstream fix (Foxboron/age-plugin-tpm#52).",
+    "link": "https://github.com/Foxboron/age-plugin-tpm/pull/52",
+    "override": "overrides/age-plugin-tpm.nix"
+  },
   "agent-task-queue": {
     "from": {
       "rev": "02c087f3fe673c9e317f206a627cb6b910336dbe",
