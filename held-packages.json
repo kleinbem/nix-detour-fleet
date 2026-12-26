@@ -23,6 +23,15 @@
       }
     }
   },
+  "berd": {
+    "from": {
+      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE="
+    },
+    "since": "2026-12-26",
+    "reason": "berd 0.6.5 pins tauri-build 2.6.3, whose fixed-depth OUT_DIR parent walk breaks on Rust 1.100's nested target/<profile>/build/<pkg>/<hash>/out layout (fs::remove_file panics with IsADirectory on build/berd-monitor; fixed in tauri-build 2.7.0).",
+    "link": "https://github.com/NixOS/nixpkgs/pull/580616"
+  },
   "esphome": {
     "from": {
       "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
