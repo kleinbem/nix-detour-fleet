@@ -56,5 +56,15 @@
         "x86_64-linux": "/nix/store/cs7pd6r8c78wpkl85izwgiymf3ynbhgr-oterm-0.14.7"
       }
     }
+  },
+  "python312": {
+    "from": {
+      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE="
+    },
+    "since": "2026-12-26",
+    "releaseWhen": "python312Packages.typeguard",
+    "reason": "sphinx 9.2.0 dropped Python 3.12 support, breaking python312Packages.typeguard -> inflect -> jaraco-text -> jetpack-nixos StandaloneMmOptee-edk2-uefi on orin-nano and orin-nano-bootstrap.",
+    "link": "https://github.com/NixOS/nixpkgs/issues/607240"
   }
 }
