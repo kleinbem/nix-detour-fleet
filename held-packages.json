@@ -23,6 +23,51 @@
       }
     }
   },
+  "esphome": {
+    "from": {
+      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE="
+    },
+    "since": "2026-12-26",
+    "reason": "platformio pins python314Packages.marshmallow 3.26.1 which requires flit-core <4 while nixos-unstable has 4.2.0; merged on nixpkgs master (upstream: NixOS/nixpkgs#607168).",
+    "link": "https://github.com/NixOS/nixpkgs/pull/607168"
+  },
+  "esphome-device-builder": {
+    "from": {
+      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE="
+    },
+    "since": "2026-12-26",
+    "reason": "Depends on esphome -> platformio -> python314Packages.marshmallow 3.26.1 which fails against flit-core 4.2.0; merged on nixpkgs master (upstream: NixOS/nixpkgs#607168).",
+    "link": "https://github.com/NixOS/nixpkgs/pull/607168"
+  },
+  "fragments": {
+    "from": {
+      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE="
+    },
+    "since": "2026-12-26",
+    "reason": "ashpd 0.8.1 fails to compile under newer rustc in nixos-unstable (E0277: ! does not implement Deserialize / zvariant::Type in clipboard.rs, never-type fallback); breaks mac-mini desktop build.",
+    "link": "https://github.com/rust-lang/rust/issues/123748"
+  },
+  "google-colab-cli": {
+    "from": {
+      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE="
+    },
+    "since": "2026-12-26",
+    "reason": "Bundled python314Packages.jupyter-kernel-client 0.9.0 fails pytest under newer pytest-asyncio in nixos-unstable (PytestDeprecationWarning for unset asyncio_default_fixture_loop_scope).",
+    "link": "https://github.com/NixOS/nixpkgs/pull/592096"
+  },
+  "ladybird": {
+    "from": {
+      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE="
+    },
+    "since": "2026-12-26",
+    "reason": "ladybird 0-unstable-2026-11-01 fails in nixos-unstable at Libraries/LibTextCodec/RustFFI.h (sync_rust_ffi_header.cmake cannot find RustFFI.h in Cargo build output for libtextcodec_rust); breaks mac-mini desktop build.",
+    "link": "https://github.com/NixOS/nixpkgs/pull/584562"
+  },
   "metadata-cleaner": {
     "from": {
       "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
@@ -39,6 +84,15 @@
         "x86_64-linux": "/nix/store/2va3q9vr6aszba11nlqdlwcg69id2plm-metadata-cleaner-4.0.1"
       }
     }
+  },
+  "mission-center": {
+    "from": {
+      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE="
+    },
+    "since": "2026-12-26",
+    "reason": "magpie-platform-linux 1.2.0 build script attempts network access in sandbox in nixos-unstable; merged on nixpkgs master (upstream: NixOS/nixpkgs#607267).",
+    "link": "https://github.com/NixOS/nixpkgs/pull/607267"
   },
   "oterm": {
     "from": {
