@@ -47,7 +47,8 @@
       "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE="
     },
     "since": "2026-12-26",
-    "reason": "ashpd 0.8.1 fails to compile under newer rustc in nixos-unstable (E0277: ! does not implement Deserialize / zvariant::Type in clipboard.rs); breaks mac-mini desktop build."
+    "reason": "ashpd 0.8.1 fails to compile under newer rustc in nixos-unstable (E0277: ! does not implement Deserialize / zvariant::Type in clipboard.rs, never-type fallback); breaks mac-mini desktop build.",
+    "link": "https://github.com/rust-lang/rust/issues/123748"
   },
   "google-colab-cli": {
     "from": {
