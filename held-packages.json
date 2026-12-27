@@ -77,6 +77,15 @@
     "reason": "Bundled python314Packages.jupyter-kernel-client 0.9.0 fails pytest under newer pytest-asyncio in nixos-unstable (PytestDeprecationWarning for unset asyncio_default_fixture_loop_scope).",
     "link": "https://github.com/NixOS/nixpkgs/pull/592096"
   },
+  "hindsight-api-slim": {
+    "from": {
+      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE="
+    },
+    "since": "2026-12-27",
+    "reason": "python3Packages.fastmcp, tables and opentelemetry-instrumentation-fastapi all fail to build in nixos-unstable 08188e7227, so the hindsight container and nix-presets' lock update fail. The tables (upstream: NixOS/nixpkgs#607424) and opentelemetry (upstream: NixOS/nixpkgs#607096) fixes are on master; fastmcp is still open.",
+    "link": "https://github.com/NixOS/nixpkgs/pull/563493"
+  },
   "ladybird": {
     "from": {
       "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
