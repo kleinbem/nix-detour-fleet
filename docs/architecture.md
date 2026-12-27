@@ -18,7 +18,7 @@ flowchart LR
 |---|---|---|
 | `flake.nix` | Wraps `held-packages.json` with `nix-detour.lib.mkHolds` and exposes `overlays.default` and `lib.mkOverlay`. | `flake.nix` |
 | `held-packages.json` | Declarative registry of currently held or patched packages and their release criteria. | `held-packages.json` |
-| `overrides/` | Focused per-package Nix override expressions referenced from `held-packages.json`. | `overrides/age-plugin-tpm.nix`, `overrides/rust-system-libs.nix` |
+| `overrides/` | Focused per-package Nix override expressions referenced from `held-packages.json`. | `overrides/` |
 | `.github/workflows/release.yaml` | Scheduled workflow probing unheld `nixos-unstable` builds, opening release PRs automatically, and alerting on holds older than 14 days. | `.github/workflows/release.yaml` |
 
 ## Invariants
