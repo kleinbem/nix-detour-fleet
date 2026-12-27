@@ -138,5 +138,14 @@
     "releaseWhen": "python312Packages.typeguard",
     "reason": "sphinx 9.2.0 dropped Python 3.12 support, breaking python312Packages.typeguard -> inflect -> jaraco-text -> jetpack-nixos StandaloneMmOptee-edk2-uefi on orin-nano and orin-nano-bootstrap.",
     "link": "https://github.com/NixOS/nixpkgs/issues/607240"
+  },
+  "semgrep": {
+    "from": {
+      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE="
+    },
+    "since": "2026-12-27",
+    "reason": "semgrep 1.180.0 pins tomli~=2.4.0 while nixos-unstable has 2.5.0, so pythonRuntimeDepsCheck fails and nixos-nvme's toplevel can't build; 1.190.0 is merged on nixpkgs master (upstream: NixOS/nixpkgs#607363).",
+    "link": "https://github.com/NixOS/nixpkgs/pull/607363"
   }
 }
