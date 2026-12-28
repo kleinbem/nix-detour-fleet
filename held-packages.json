@@ -95,23 +95,6 @@
     "reason": "ladybird 0-unstable-2026-11-01 fails in nixos-unstable at Libraries/LibTextCodec/RustFFI.h (sync_rust_ffi_header.cmake cannot find RustFFI.h in Cargo build output for libtextcodec_rust); breaks mac-mini desktop build.",
     "link": "https://github.com/NixOS/nixpkgs/pull/584562"
   },
-  "metadata-cleaner": {
-    "from": {
-      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
-      "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io="
-    },
-    "since": "2026-12-17",
-    "releaseWhen": "python3Packages.mat2",
-    "reason": "python3Packages.mat2 0.15.0 fails test_lightweight_cleaning in nixos-unstable (an Orientation tag is left after cleaning); mac-mini's desktop (metadata-cleaner) failed the full lock update's build.",
-    "link": "https://github.com/NixOS/nixpkgs/pull/603855",
-    "worked": {
-      "version": "4.0.1",
-      "outPaths": {
-        "aarch64-linux": "/nix/store/fabdj052xy5c5g764rh1wyjkgchczfqv-metadata-cleaner-4.0.1",
-        "x86_64-linux": "/nix/store/2va3q9vr6aszba11nlqdlwcg69id2plm-metadata-cleaner-4.0.1"
-      }
-    }
-  },
   "mission-center": {
     "from": {
       "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
