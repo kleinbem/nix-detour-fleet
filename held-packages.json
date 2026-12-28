@@ -127,8 +127,8 @@
       "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE="
     },
     "since": "2026-12-28",
-    "reason": "open-webui 0.14.1 needs python3Packages.opentelemetry-instrumentation-fastapi and -sqlalchemy, whose 0.64b0 tests fail in nixos-unstable 08188e7227 (sqlalchemy 2.1 is outside the range the latter accepts), so mac-mini's container doesn't build. Stays on 0.13.4. The fastapi fix is merged on nixpkgs master (upstream: NixOS/nixpkgs#607096); none known for sqlalchemy.",
-    "link": "https://github.com/NixOS/nixpkgs/pull/607096"
+    "reason": "open-webui 0.14.1 needs python3Packages.opentelemetry-instrumentation-fastapi and -sqlalchemy, whose 0.64b0 tests fail in nixos-unstable 08188e7227, so mac-mini's container doesn't build. Stays on 0.13.4. Both are fixed on nixpkgs master (upstream: NixOS/nixpkgs#607096 and commit b87c95ee).",
+    "link": "https://github.com/NixOS/nixpkgs/issues/607338"
   },
   "oterm": {
     "from": {
