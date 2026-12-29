@@ -95,15 +95,6 @@
     "reason": "ladybird 0-unstable-2026-11-01 fails in nixos-unstable at Libraries/LibTextCodec/RustFFI.h (sync_rust_ffi_header.cmake cannot find RustFFI.h in Cargo build output for libtextcodec_rust); breaks mac-mini desktop build.",
     "link": "https://github.com/NixOS/nixpkgs/pull/584562"
   },
-  "mission-center": {
-    "from": {
-      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-      "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE="
-    },
-    "since": "2026-12-26",
-    "reason": "magpie-platform-linux 1.2.0 build script attempts network access in sandbox in nixos-unstable; merged on nixpkgs master (upstream: NixOS/nixpkgs#607267).",
-    "link": "https://github.com/NixOS/nixpkgs/pull/607267"
-  },
   "open-webui": {
     "from": {
       "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
